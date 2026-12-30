@@ -8,3 +8,4 @@ App web untuk telefon dan komputer: rekod kes disiplin, mata sahsiah, kehadiran,
 - Selepas menukar fail yang disenaraikan dalam `sw.js`, naikkan nombor `V` di situ.
 - Selepas menukar `Kod.gs`, penyelaras perlu menampal skrip baharu (kekalkan KOD), kemudian Deploy, Manage deployments, Edit, New version.
 - Ujian: `node tests/app.test.js` (perlukan Playwright).
+- Ikon: `ikon/ikon.svg` ialah sumber; fail PNG dijana daripadanya. Jika ditukar, naikkan `?v=` dalam `index.html` dan `manifest.webmanifest`.
