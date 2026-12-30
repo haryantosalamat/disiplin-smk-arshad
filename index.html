@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Disiplin SMK Arshad</title>
+<meta name="description" content="App rekod disiplin SMK Arshad, Kota Belud. Untuk guru dan pengawas yang dijemput.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3b4a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Disiplin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon/180.png">
+<link rel="icon" href="ikon/192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><img src="ikon/logo.png" alt="Logo SMK Arshad" width="44" height="44"><div><h1 id="tajuk">Disiplin</h1><p id="siapa">SMK Arshad, Kota Belud</p></div></header>
+<nav id="nav" aria-label="Menu utama">
+  <a href="#papan" data-g><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Utama</a>
+  <a href="#pantas"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM12 8v8M8 12h8"/></svg>Rekod</a>
+  <a href="#rekod" data-g><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Kes</a>
+  <a href="#murid" data-g><svg viewBox="0 0 24 24"><path d="M9 4a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.500 2.500 3.500 5.500"/></svg>Murid</a>
+  <a href="#lagi"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Lagi</a>
+</nav>
+<button type="button" id="status" hidden></button>
+<main>
+  <div id="demo"></div>
+
+  <section class="view" id="v-papan">
+    <div class="tbar" style="justify-content:space-between;align-items:end;margin-top:0">
+      <h2 id="headline" style="flex:3 1 22em">Papan pemuka</h2>
+      <div style="flex:0 1 9em"><label for="yr">Sesi</label><select id="yr"></select></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid g2">
+      <div class="card"><h3>Kes mengikut bulan dan kategori</h3>
+        <div class="legend"><span><i class="k-R"></i>Ringan</span><span><i class="k-S"></i>Sederhana</span><span><i class="k-B"></i>Berat</span></div>
+        <div class="chart" id="chart"></div><div class="mlab" id="mlab"></div></div>
+      <div class="card"><h3>Fokus takwim bulan ini</h3><div id="fokus"></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><h3>Jenis salah laku</h3><div class="bars" id="b-tema"></div></div>
+      <div class="card"><h3>Lokasi panas</h3><div class="bars" id="b-lok"></div></div>
+      <div class="card"><h3>Waktu kritikal</h3><div class="bars" id="b-wkt"></div><h3 style="margin-top:18px">Mengikut tingkatan</h3><div class="bars" id="b-ting"></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><h3>Murid berisiko (Oren dan Merah)</h3><ul class="list" id="risiko"></ul></div>
+      <div class="card"><h3>Kes belum disusuli</h3><ul class="list" id="tertunggak"></ul></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-pantas">
+        <div class="qstep" style="margin-top:0"><label for="qp-cari">1. Murid</label><input id="qp-cari" placeholder="Taip nama atau kelas" autocomplete="off" enterkeyhint="search"><div id="qp-murid"></div></div>
+    <div class="qstep"><span class="ql">2. Kesalahan</span><div id="qp-kes" class="qgrid"></div>
+      <label for="qp-lain" style="margin-top:10px">Kesalahan lain</label><select id="qp-lain"></select></div>
+    <div class="qstep"><span class="ql">3. Lokasi dan waktu</span><div id="qp-lok" class="chips"></div><div id="qp-wkt" class="chips" style="margin-top:10px"></div>
+      <div class="f pelapor" style="margin-top:12px"><div><label for="qp-pelapor">Dilaporkan oleh</label><input id="qp-pelapor" placeholder="Nama anda"></div><div style="align-self:end"><label class="chk"><input type="checkbox" id="qp-penjaga"> Penjaga dimaklumkan</label></div></div></div>
+    <div class="qbar"><div id="qp-ring" style="flex:1 1 14em"></div><button type="button" id="qp-simpan" disabled>Simpan</button></div>
+    <div id="qp-akhir"></div>
+  </section>
+
+  <section class="view" id="v-rekod">
+    <details class="card" id="dkes"><summary>Borang kes penuh</summary><p class="mute">Untuk tarikh lain, tindakan dan catatan sulit. Kategori dan mata dikira mengikut Buku Peraturan 9.31.</p>
+    <div class="grid g2" style="margin-top:14px">
+      <form class="f" id="fkes">
+        <div class="w"><label for="k-murid">Murid</label><input id="k-murid" list="dl-murid" placeholder="Taip nama atau kelas" autocomplete="off" required><datalist id="dl-murid"></datalist></div>
+        <div><label for="k-tarikh">Tarikh</label><input id="k-tarikh" type="date" required></div>
+        <div><label for="k-waktu">Waktu</label><select id="k-waktu"></select></div>
+        <div class="w"><label for="k-kod">Kesalahan</label><select id="k-kod" required></select></div>
+        <div><label for="k-lokasi">Lokasi</label><select id="k-lokasi"></select></div>
+        <div><label for="k-pelapor">Dilaporkan oleh</label><input id="k-pelapor" placeholder="Cth: Cikgu Rosmah / Pengawas Hafiz"></div>
+        <div class="w"><label for="k-tindakan">Tindakan diambil</label><input id="k-tindakan" placeholder="Dicadangkan secara automatik, boleh diubah"></div>
+        <div><label for="k-status">Status</label><select id="k-status"><option>Baru</option><option>Dalam tindakan</option><option>Selesai</option></select></div>
+        <div style="align-self:end"><label class="chk"><input type="checkbox" id="k-penjaga"> Ibu bapa / penjaga dimaklumkan</label></div>
+        <div class="w"><label for="k-catatan">Catatan (sulit)</label><textarea id="k-catatan" placeholder="Butiran ringkas kejadian, saksi, bukti"></textarea><p class="mute">Dilihat oleh anda dan admin sahaja.</p></div>
+        <div class="w acts"><button type="submit" id="k-simpan">Simpan kes</button><button type="button" class="g" id="k-batal" hidden>Batal suntingan</button></div>
+      </form>
+      <div class="preview" id="kesan"></div>
+    </div></details>
+    <div class="tbar"><input id="q-kes" placeholder="Cari nama, kelas atau kesalahan" aria-label="Cari kes"><select id="f-kat" aria-label="Kategori"><option value="">Semua kategori</option><option value="R">Ringan</option><option value="S">Sederhana</option><option value="B">Berat</option></select><select id="f-stat" aria-label="Status"><option value="">Semua status</option><option>Baru</option><option>Dalam tindakan</option><option>Selesai</option></select></div>
+    <ul class="kad" id="t-kes"></ul>
+  </section>
+
+  <section class="view" id="v-murid">
+    <p class="mute" style="margin-top:0">Setiap murid bermula dengan 100 mata setiap sesi. Kesalahan menolak mata; amalan baik menambah semula (maksimum 100).</p>
+    <div class="tbar"><input id="q-m" placeholder="Cari nama" aria-label="Cari murid"><select id="f-kelas" aria-label="Kelas"></select><select id="f-tahap" aria-label="Tahap"><option value="">Semua tahap</option><option value="0">Hijau</option><option value="1">Kuning</option><option value="2">Oren</option><option value="3">Merah</option></select></div>
+    <ul class="baris" id="t-murid"></ul>
+    <div class="grid g2" style="margin-top:22px">
+      <form class="card f" id="fmurid"><h3 class="w">Tambah seorang murid</h3>
+        <div class="w"><label for="m-nama">Nama penuh</label><input id="m-nama" required></div>
+        <div><label for="m-kelas">Kelas</label><input id="m-kelas" placeholder="Cth: 4 Bestari" required></div>
+        <div><label for="m-daftar">No. pendaftaran</label><input id="m-daftar"></div>
+        <div><label for="m-penjaga">Ibu bapa / penjaga</label><input id="m-penjaga"></div>
+        <div><label for="m-tel">No. telefon penjaga</label><input id="m-tel" inputmode="tel"></div>
+        <div class="w"><button type="submit">Tambah murid</button></div>
+      </form>
+      <form class="card admin" id="fimport"><h3>Import senarai murid</h3><p class="mute">Tampal satu murid sebaris: <b>Nama, Kelas</b> (pilihan: , No. daftar, Penjaga, Telefon). Boleh salin terus daripada Excel/APDM.</p>
+        <textarea id="imp" rows="6" aria-label="Senarai murid" placeholder="Ahmad Faiz bin Sulaiman, 4 Bestari&#10;Nur Aisyah binti Masdin, 2 Amanah"></textarea>
+        <div class="acts"><button type="submit">Import</button></div></form>
+    </div>
+  </section>
+
+  <section class="view" id="v-kehadiran">
+    <div class="grid g2">
+      <div class="card"><h3>Surat amaran tidak hadir</h3><p class="mute">Ikut Lampiran 1: berturut-turut hari ke-3, 10, 17, buang sekolah hari ke-31; tidak berturut-turut hari ke-10, 20, 40, buang sekolah hari ke-60.</p>
+        <form class="f" id="fhadir" style="margin-top:10px">
+          <div class="w"><label for="h-murid">Murid</label><input id="h-murid" list="dl-murid" autocomplete="off" required></div>
+          <div><label for="h-bt">Hari tidak hadir berturut-turut (semasa)</label><input id="h-bt" type="number" min="0" value="0"></div>
+          <div><label for="h-tb">Jumlah hari tidak hadir tidak berturut-turut</label><input id="h-tb" type="number" min="0" value="0"></div>
+          <div class="w"><button type="submit">Kemas kini</button></div>
+        </form></div>
+      <div class="card"><h3 id="al-title">Semakan Anti Lewat</h3><div id="antilewat"></div></div>
+    </div>
+    <div class="scroll" style="margin-top:18px"><table class="stack" id="t-hadir"></table></div>
+  </section>
+
+  <section class="view" id="v-takwim">
+        <p class="mute">Tandakan status dan evidens setiap bulan. Bilangan kes berkaitan diambil terus daripada rekod.</p>
+    <div class="card" style="margin:16px 0"><h3>Tindakan berulang sepanjang tahun</h3><ul class="list" id="berulang"></ul></div>
+    <div id="bulan"></div>
+  </section>
+
+  <section class="view" id="v-laporan">
+        <p class="mute">Untuk ringkasan satu halaman kepada Penolong Kanan HEM dan mesyuarat unit. Nama murid tidak dimasukkan.</p>
+    <div class="tbar"><div style="flex:0 1 14em"><label for="lp-bulan">Bulan</label><input id="lp-bulan" type="month"></div></div>
+    <pre id="lp"></pre>
+    <div class="acts"><button id="lp-copy" type="button">Salin laporan</button><button id="csv-copy" class="g" type="button">Salin semua kes (CSV)</button></div>
+  </section>
+
+  <section class="view" id="v-panduan">
+    <div class="grid g2">
+      <div>
+        <div class="card"><h3>Tangga tindakan berperingkat</h3><ul class="list" id="tangga"></ul></div>
+        <div class="card" style="margin-top:18px"><h3>Peraturan peningkatan kesalahan</h3>
+          <p><b>Ringan → Sederhana:</b> kesalahan ringan kali ke-4 dan seterusnya dalam satu sesi dikira Sederhana (9.31.2 no. 1).</p>
+          <p><b>Sederhana → Berat:</b> kesalahan sederhana kali ke-3 dan seterusnya dikira Berat (9.31.3 no. 1).</p>
+          <p><b>Pengawas:</b> beri dua amaran; pada amaran ketiga murid dilaporkan kepada guru Lembaga Disiplin dan direkod di sini (9.10).</p>
+          <p><b>Prinsip:</b> adil, berperingkat, sulit, mendidik dan pemulihan; kes serius dirujuk segera kepada pentadbir atau agensi.</p></div>
+      </div>
+      <form class="card f admin" id="fset"><h3 class="w">Tetapan mata (cadangan, boleh diubah)</h3>
+        <div><label for="s-R">Demerit Ringan</label><input id="s-R" type="number" min="0"></div>
+        <div><label for="s-S">Demerit Sederhana</label><input id="s-S" type="number" min="0"></div>
+        <div><label for="s-B">Demerit Berat</label><input id="s-B" type="number" min="0"></div>
+        <div></div>
+        <div><label for="s-h0">Hijau jika mata ≥</label><input id="s-h0" type="number" min="0" max="100"></div>
+        <div><label for="s-h1">Kuning jika mata ≥</label><input id="s-h1" type="number" min="0" max="100"></div>
+        <div><label for="s-h2">Oren jika mata ≥ (bawah ini Merah)</label><input id="s-h2" type="number" min="0" max="100"></div>
+        <div class="w mute">Kes Berat sentiasa meletakkan murid sekurang-kurangnya di tahap Oren, dan Merah selagi kes itu belum selesai.</div>
+        <div class="w"><button type="submit">Simpan tetapan</button></div>
+      </form>
+    </div>
+    <h3 style="margin-top:24px">Senarai kesalahan (Buku Peraturan 9.31)</h3>
+    <div id="senarai"></div>
+  </section>
+  <section class="view" id="v-lagi"><div id="lagi"></div></section>
+  <section class="view" id="v-pengguna"><div id="pengguna"></div></section>
+  <section class="view" id="v-akaun"><div id="akaun"></div></section>
+  <section class="view" id="v-sertai"><div id="sertai"></div></section>
+</main>
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="p-nama"><div class="sheet" id="profil"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="sheet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
